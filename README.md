@@ -51,7 +51,9 @@ Setup done (leader ticks off):
 | `05_views_triggers.sql` | Views for calculated values; triggers for cross-table rules |
 | `06_tests.sql` | T01–T22, one passing and one failing statement per rule |
 | `challenge_log.md` | Every error we hit and how we fixed it (goes into the report) |
-| `screenshots/tables/` | Screenshots of filled tables for the report |
+| `screenshots/tables/` | One screenshot per filled table, named `STAFF.png`, `CUSTOMER.png`, … |
+| `screenshots/dml/` | Before/after screenshots of the `03` scenarios, named `D01.png`, `D02.png`, … |
+| `screenshots/queries/` | One screenshot per query, named `Q01.png`, `Q02.png`, … |
 | `screenshots/tests/` | One screenshot per test, named `T01.png`, `T02.png`, … |
 | `docs/` | The Assignment 2 plan |
 
@@ -61,6 +63,26 @@ Setup done (leader ticks off):
 - Open files with File → Open from this folder. Run a whole file with **F5** (Run Script); Ctrl+Enter runs only one statement.
 - To get a clean database with the same data as everyone else, run **`00_run_all.sql`**.
 - `03_dml.sql`, `04_queries.sql` and `06_tests.sql` are run on their own, after a rebuild.
+
+## Screenshots for the report
+
+About 48 in total. The setup check from step 2e goes in the group chat only, not here.
+
+| Owner | Folder | What to capture | Count |
+| --- | --- | --- | --- |
+| Peng Yi Hao | `screenshots/tables/` | `SELECT * FROM <table>;` for each of the 9 tables (`STAFF`, `CUSTOMER`, `SUPPLIER`, `INVENTORY`, `SERIAL_UNIT`, `SUPPLY_ORDER`, `PURCHASE`, `PURCHASE_LINE`, `RETURN_REFUND`), plus `ROW_COUNTS.png` of the row counts at the end of `00_run_all.sql` | 10 |
+| Chu Xuan Pei | `screenshots/dml/` | Each scenario in `03`: the value before, the statement, the value after. For example, a sale: `QtyOnHand` before, the INSERTs, `QtyOnHand` after. Same for receiving a supply order, approving a refund, the price change, deactivating staff and the deletes | 6–8 |
+| Kan Hoi Yeng (Janesa) | `screenshots/queries/` | Q1–Q11, each showing the SQL and its result grid | 11 |
+| Yughendraa Karmukilan | `screenshots/tests/` | T01–T22, each showing the statement and the error or result. For the passing tests (T09, T10, T15, T16, T22), show the before and after values too, as `T09a.png` and `T09b.png` if they don't fit in one | 22 |
+
+How to take them, so they all match:
+
+1. **Rebuild first.** Run `00_run_all.sql` just before, so everyone's data comes from the same seed.
+2. **Connected as `lenovo_store`**, never SYSTEM, with the connection name visible in the shot.
+3. **SQL and output in the same shot.** A result with no query above it proves nothing.
+4. **Errors: run with F5** so the Script Output shows the full `ORA-xxxxx` message with the constraint or trigger name. **Queries: Ctrl+Enter** so the result shows as a grid.
+5. **Win+Shift+S**, capture the whole SQL Developer window. Don't cut off error text. Cropping is done later in the report.
+6. **PNG only**, named exactly as in the table above, committed to this folder (not only sent in the group chat).
 
 ## Rules
 
