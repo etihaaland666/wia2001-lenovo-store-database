@@ -1,0 +1,11 @@
+# OS and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.tmp
+
+# Never commit passwords or connection exports
+*.json
+connections.xml
+*.log

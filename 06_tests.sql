@@ -1,0 +1,17 @@
+-- =====================================================================
+-- 06_tests.sql · Tests: one pass and one fail per rule
+-- Lenovo Exclusive Store, Mid Valley · OCC 7 Team 3 · WIA2001
+-- Owner:    Yughendraa Karmukilan  ·  Checked by: Kan Hoi Yeng (Janesa)
+-- Run as:   lenovo_store (never SYSTEM), with F5 (Run Script)
+-- Rule:     only the owner edits this file; others comment or send fixes.
+-- ---------------------------------------------------------------------
+-- To do:
+--   Run on a fresh rebuild (00_run_all.sql) every time, so results are repeatable.
+--   T01-T22 as listed in the plan, section "Testing".
+--   Per test: a comment with ID, rule and expected result, then the statement.
+--     -- T05 · Positive quantity · expect ORA-02290 (CK_LINE_QTY)
+--   Screenshot each result into screenshots/tests/ named T05.png etc.
+--   Tests that change data end with ROLLBACK; so later tests still see the seed data.
+--   Anything that surprises you goes into challenge_log.md.
+-- =====================================================================
+

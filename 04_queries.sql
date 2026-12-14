@@ -1,0 +1,23 @@
+-- =====================================================================
+-- 04_queries.sql · Search, tracking and report queries (SELECT)
+-- Lenovo Exclusive Store, Mid Valley · OCC 7 Team 3 · WIA2001
+-- Owner:    Kan Hoi Yeng (Janesa)  ·  Checked by: Chu Xuan Pei
+-- Run as:   lenovo_store (never SYSTEM), with F5 (Run Script)
+-- Rule:     only the owner edits this file; others comment or send fixes.
+-- ---------------------------------------------------------------------
+-- To do:
+--   At least one query per user requirement; label each one, e.g. -- Q1 · Search: serial numbers
+--   Q1  Serial number lookup: item, status, invoice it was sold on, customer (4 joins incl. LEFT JOIN)
+--   Q2  Product search by name, barcode, category or brand (LIKE, OR)
+--   Q3  Customer search by phone or name, with number of purchases (LEFT JOIN, COUNT, GROUP BY)
+--   Q4  Low-stock alerts: SELECT * FROM v_low_stock;
+--   Q5  QtyOnHand vs count of 'In stock' serial units, flag mismatches (subquery, CASE)
+--   Q6  Returns with item, serial, approver and refund (5 joins)
+--   Q7  Daily sales by day, category and payment method (GROUP BY, SUM, COUNT(DISTINCT))
+--   Q8  Net daily sales: gross - discounts - approved refunds (inline subqueries, LEFT JOIN, NVL)
+--   Q9  Monthly staff incentive: SELECT * FROM v_staff_incentive WHERE SalesMonth = '2026-11';
+--   Q10 Customers who spent more than the average customer (HAVING with nested AVG)
+--   Q11 Items that have never sold (NOT EXISTS)
+--   Q1 and Q8 are in the video, so keep them readable.
+-- =====================================================================
+

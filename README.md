@@ -1,0 +1,95 @@
+# OCC7-3 · Lenovo Exclusive Store database (WIA2001 Assignment 2)
+
+The Oracle implementation of our Assignment 1 design: 9 tables in 5 modules
+(Customer, Purchase, Inventory, Staff, Return & Refund) for the Lenovo Exclusive
+Store, Mid Valley Megamall. The full plan, including the setup steps, is in
+`docs/OCC7-3_Assignment2_Plan.docx`.
+
+**Due:** Week 14 · report `OCC7-3.pdf` + video (7 minutes or less) + peer evaluation form, submitted by the group leader on SPECTRUM.
+
+## Team and file owners
+
+Only the owner edits a file. Everyone else leaves a comment or sends the fix to the owner.
+
+| Member | Matric no. | Owns | Checks |
+| --- | --- | --- | --- |
+| Yong Jun Onn (leader) | 25057268 | `00_run_all.sql`, `01_ddl.sql`, `05_views_triggers.sql` (all done), this README | `02_seed.sql` |
+| Peng Yi Hao | 25064447 | `02_seed.sql` | `03_dml.sql` |
+| Chu Xuan Pei | 25068908 | `03_dml.sql` | `04_queries.sql` |
+| Kan Hoi Yeng (Janesa) | 25069318 | `04_queries.sql` | `06_tests.sql` |
+| Yughendraa Karmukilan | 25060111 | `06_tests.sql`, compiling `challenge_log.md` | `01_ddl.sql`, `05_views_triggers.sql` |
+
+## One-time setup (every member, on their own laptop)
+
+Each member has their own Oracle database on their own laptop. Nothing is shared
+except the files in this folder. The full steps, with what you should see at each
+one, are in the plan, section "Environment setup (step 2)":
+
+1. Install **Oracle AI Database 26ai Free** (Windows 64-bit) from oracle.com/database/free/get-started.
+2. Install **SQL Developer 26.2** (the x64 zip with Java included) from oracle.com/database/sqldeveloper/technologies/download.
+3. Connect as SYSTEM: localhost, port 1521, **service name** FREEPDB1.
+4. As SYSTEM, create your own `lenovo_store` user (script in step 2d of the plan, with your own password).
+5. Connect as `lenovo_store` and run the step 2e check. Post the screenshot in the group chat.
+
+Setup done (leader ticks off):
+
+- [ ] Yong Jun Onn
+- [ ] Chu Xuan Pei
+- [ ] Kan Hoi Yeng (Janesa)
+- [ ] Peng Yi Hao
+- [ ] Yughendraa Karmukilan
+
+## Folder layout
+
+| File / folder | What it is |
+| --- | --- |
+| `00_run_all.sql` | Rebuilds everything from scratch: 01 → 05 → 02, then prints row counts |
+| `01_ddl.sql` | DROP and CREATE of the 9 tables, all constraints, ALTER examples |
+| `02_seed.sql` | Sample data (INSERT) |
+| `03_dml.sql` | Business scenarios: sale, receiving stock, refund, price change, deletes |
+| `04_queries.sql` | Q1–Q11, at least one per user requirement |
+| `05_views_triggers.sql` | Views for calculated values; triggers for cross-table rules |
+| `06_tests.sql` | T01–T22, one passing and one failing statement per rule |
+| `challenge_log.md` | Every error we hit and how we fixed it (goes into the report) |
+| `screenshots/tables/` | Screenshots of filled tables for the report |
+| `screenshots/tests/` | One screenshot per test, named `T01.png`, `T02.png`, … |
+| `docs/` | The Assignment 2 plan |
+
+## How to run
+
+- Always work in the **`lenovo_store`** connection, never as SYSTEM.
+- Open files with File → Open from this folder. Run a whole file with **F5** (Run Script); Ctrl+Enter runs only one statement.
+- To get a clean database with the same data as everyone else, run **`00_run_all.sql`**.
+- `03_dml.sql`, `04_queries.sql` and `06_tests.sql` are run on their own, after a rebuild.
+
+## Rules
+
+1. One owner per file. Don't edit someone else's file; message them instead.
+2. Any column or table change goes through Yong Jun Onn, so `01_ddl.sql` stays the single source of the design.
+3. Before pushing or uploading a change, rebuild with `00_run_all.sql` and make sure it still runs.
+4. Never put a password in any file in this folder.
+5. Every error you hit goes into `challenge_log.md`, with its fix.
+6. 15-minute check-in twice a week until all scripts run together.
+
+## Decisions (fill in at the step 1 meeting)
+
+| Question | Decision |
+| --- | --- |
+| Everyone on 26ai Free + SQL Developer 26.2? Fallback for anyone who can't install? | |
+| Can a serial unit be sold more than once (SERIAL_UNIT to PURCHASE_LINE 0..1 or 0..N)? | |
+| Which return reasons does BR6 allow? | |
+| ReorderLevel limited to 3–5? | |
+| Whose laptop runs the live demo in the video? | |
+
+## Timeline (count back from Week 14)
+
+| Milestone | Owner | Due | Done |
+| --- | --- | --- | --- |
+| Everyone's setup checked (step 2e screenshot) | All | | |
+| Design frozen at the step 1 meeting | All | | |
+| `01_ddl.sql` runs cleanly | Yong Jun Onn | | |
+| `02`–`05` written and run with `00_run_all.sql` (`03` is tested once `02` has data) | Owners | | |
+| `06_tests.sql` run on a clean rebuild, screenshots taken | Yughendraa Karmukilan | | |
+| Video recorded and edited (7 minutes or less) | All / Yughendraa Karmukilan | | |
+| Report sections merged into `OCC7-3.pdf` | Yong Jun Onn | | |
+| Submitted with peer evaluation form | Yong Jun Onn | Week 14 | |

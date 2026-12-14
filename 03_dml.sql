@@ -1,0 +1,23 @@
+-- =====================================================================
+-- 03_dml.sql · Business scenarios (UPDATE / DELETE / INSERT)
+-- Lenovo Exclusive Store, Mid Valley · OCC 7 Team 3 · WIA2001
+-- Owner:    Chu Xuan Pei  ·  Checked by: Peng Yi Hao
+-- Note:     most scenarios here set off the triggers in 05 (sale, receiving,
+--           refund, inactive staff), so writing them doubles as testing 05.
+--           Write now; test once 02_seed.sql has data.
+-- Run as:   lenovo_store (never SYSTEM), with F5 (Run Script)
+-- Rule:     only the owner edits this file; others comment or send fixes.
+-- ---------------------------------------------------------------------
+-- To do:
+--   Run on its own after a rebuild (00_run_all.sql), not from 00.
+--   Make a sale: INSERT INTO purchase, then one INSERT INTO purchase_line per item, then COMMIT.
+--   Receive a supply order: UPDATE supply_order SET QtyReceived, SupplierInvoiceNo;
+--     then INSERT INTO serial_unit for each laptop received (BR4).
+--   Approve a refund: UPDATE return_refund SET Status = 'Approved', ApprovedBy, RefundAmount (BR7).
+--   Change a price: UPDATE inventory SET UnitPrice ... (old invoices keep their prices, P3).
+--   Deactivate staff: UPDATE staff SET Status = 'Inactive' ...
+--   Delete cancelled supply orders: DELETE FROM supply_order WHERE Status = 'Cancelled';
+--   Delete a customer with no history: DELETE ... WHERE NOT EXISTS (nested query).
+--   Above each scenario, a comment saying which business rule it shows.
+-- =====================================================================
+
